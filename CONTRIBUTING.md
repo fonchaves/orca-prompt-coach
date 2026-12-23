@@ -64,5 +64,24 @@ Many services already work through the OpenAI-compatible provider, so try that o
 Keep each one to a single change, run `npm run verify`, and add a screenshot when the panel looks
 different. Say which providers you tried for real. Leave `version` alone; it changes at release.
 
+## Release (maintainers)
+
+From an up-to-date `main` with nothing uncommitted, and with the GitHub CLI (`gh`) signed in:
+
+```sh
+npm run release -- 0.1.1 --dry-run   # checks everything, sends nothing
+npm run release -- 0.1.1             # asks before it commits, tags and pushes
+```
+
+The script sets the version in every file, runs `npm run verify`, pushes the commit with its tag and
+creates the GitHub release. The notes list the commits since the last version; to write your own, add
+a Markdown file kept outside the repository: `npm run release -- 0.1.1 ~/notes.md`.
+
+Orca checks each tag before listing it. A listed version cannot be changed, so a fix always needs a
+new number. People who installed from the catalog get it automatically, 12 hours or more after it is
+listed.
+
+## License
+
 By contributing, you agree that your work is licensed under [GPL-3.0](LICENSE), like the rest of the
 project.

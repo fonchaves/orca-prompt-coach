@@ -8,7 +8,8 @@
     "typecheck": "tsc -p .",
     "test": "orca plugin test .",
     "validate": "orca plugin validate .",
-    "verify": "npm run typecheck && npm test && npm run validate"
+    "verify": "npm run typecheck && npm test && npm run validate",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
