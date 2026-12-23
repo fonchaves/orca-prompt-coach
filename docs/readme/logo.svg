@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Prompt Coach</title>
+  <rect width="128" height="128" rx="28" fill="#14233f"/>
+  <path d="M42 30 66 51 42 72" stroke="#eef2f7" stroke-width="11"/>
+  <path d="M41 92q6-9 12 0t12 0 12 0 12 0" stroke="#ff6f4e" stroke-width="7"/>
+</svg>

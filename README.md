@@ -1,19 +1,25 @@
-# Prompt Coach
+<div align="center">
+  <img src="docs/readme/logo.svg" width="72" alt="">
 
-![A draft prompt corrected by hand into clear English](assets/cover.png)
+  <h1>Prompt Coach</h1>
+
+  <p><b>Write prompts your way. Paste them in clear English.</b><br>A sidebar panel for <a href="https://orca.dev">Orca</a> that also teaches you the phrasing.</p>
+
+  <p><code>orca plugin install fonchaves/orca-prompt-coach</code></p>
+
+  <p><sub>Free and open source · Works with your Claude, Codex, Antigravity or Copilot plan, an API key, or a local model</sub></p>
+</div>
+
+<img src="docs/readme/hero.png" alt="A draft in mixed English and Portuguese in the Prompt Coach panel, and the improved prompt pasted into a coding agent">
+
+## Why
 
 Your coding agent works better with a clear prompt. That is harder when English is not your first
 language and you are thinking faster than you can translate.
 
-Prompt Coach is a sidebar panel for [Orca](https://orca.dev). Write the prompt the way it comes out,
-half in your own language if you need to. You get back clear technical English to paste into Claude,
-Codex, Gemini or any other agent, and a short explanation of what changed.
-
-> **Draft:** Fix the login bug, ele só acontece when the token expire. Dont change the signature of
-> `refreshToken()` in @src/auth/session.ts, e adicione um teste para esse caso.
->
-> **Improved:** Fix the login bug, which only happens when the token expires. Don't change the
-> signature of `refreshToken()` in @src/auth/session.ts, and add a test for this case.
+Write the prompt the way it comes out, half in your own language if you need to. You get back clear
+technical English to paste into Claude, Codex, Gemini or any other agent, and a short explanation of
+what changed.
 
 ## What it does
 
@@ -27,20 +33,27 @@ Codex, Gemini or any other agent, and a short explanation of what changed.
 - **Uses the plan you have.** Run it on your Claude, Codex, Antigravity or Copilot subscription, an
   API key, or a local model.
 
-| | |
+| Catches what an agent could misread | Remembers the phrases you miss |
 | --- | --- |
-| ![Draft and improved prompt](assets/screen-review.png) | ![Flagged ambiguities](assets/screen-ambiguity.png) |
-| ![Glossary of corrected phrases](assets/screen-glossary.png) | ![Provider settings](assets/screen-providers.png) |
+| ![Two flagged ambiguities with suggested wording](assets/screen-ambiguity.png) | ![Glossary of corrected phrases](assets/screen-glossary.png) |
 
-## Use it
+## Get started
 
 Needs the Orca desktop app, 1.4.291 or newer.
+
+```sh
+orca plugin install fonchaves/orca-prompt-coach
+```
+
+Orca lists what the plugin can access and prints the command that approves it
+([why it asks](#permissions-and-privacy)). Then:
 
 1. Open the **Prompt Coach** panel in the sidebar.
 2. Write a draft and press Cmd/Ctrl+Enter.
 3. Edit the result if you like, then copy it. Auto-copy works on macOS; elsewhere, use **Copy**.
 
-**History** keeps past drafts to search and reload. **Settings** holds everything below.
+It starts with the Claude CLI. Pick another provider or model in **Settings**. **History** keeps past
+drafts to search and reload.
 
 ## Providers
 
@@ -108,6 +121,11 @@ To call the loaded plugin's worker without the panel (this uses the real provide
 orca plugin dev request . reviewPrompt --data '{"text":"Refactor @src/auth.ts para evitar race condition"}'
 orca plugin logs local.prompt-coach
 ```
+
+## Join in
+
+[Report a bug or suggest an idea](https://github.com/fonchaves/orca-prompt-coach/issues). If Prompt Coach helps
+you, a star helps others find it.
 
 ## License
 
