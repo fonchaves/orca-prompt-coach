@@ -1,0 +1,18 @@
+{
+  "name": "prompt-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development tooling only. Orca loads the TypeScript sources directly; there is no build step.",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "orca plugin test .",
+    "validate": "orca plugin validate .",
+    "verify": "npm run typecheck && npm test && npm run validate"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "license": "GPL-3.0-only"
+}

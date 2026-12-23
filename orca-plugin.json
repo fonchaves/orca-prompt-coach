@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "prompt-coach",
+  "name": "Prompt Coach",
+  "version": "0.1.0",
+  "description": "Write prompts in rough English, or half in your own language. Prompt Coach turns them into clear technical English for your coding agent, flags what could be misread, and teaches you the phrasing.",
+  "author": {
+    "name": "Leandro F. Chaves",
+    "url": "https://github.com/fonchaves"
+  },
+  "repository": "https://github.com/fonchaves/orca-prompt-coach",
+  "homepage": "https://github.com/fonchaves/orca-prompt-coach",
+  "license": "GPL-3.0-only",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "A draft prompt corrected by hand: Portuguese and grammar slips crossed out, clear English written above, code left untouched."
+  },
+  "screenshots": [
+    {
+      "path": "assets/screen-review.png",
+      "alt": "The Coach tab with a draft in mixed English and Portuguese and the improved prompt below it.",
+      "caption": "Draft it your way, paste it in clear English"
+    },
+    {
+      "path": "assets/screen-ambiguity.png",
+      "alt": "Two flagged ambiguities, each with a suggested wording.",
+      "caption": "See what an agent could misread before you paste"
+    },
+    {
+      "path": "assets/screen-glossary.png",
+      "alt": "The Glossary tab with corrected phrases, notes and how often each was seen.",
+      "caption": "Build a glossary of the phrases you keep missing"
+    },
+    {
+      "path": "assets/screen-providers.png",
+      "alt": "The Settings tab with agent CLIs, APIs and a model picker.",
+      "caption": "Use your Claude, Codex, Antigravity or Copilot plan, an API key, or a local model"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker/main.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "prompt-coach",
+        "title": "Prompt Coach",
+        "icon": "edit",
+        "entry": "src/panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ]
+}

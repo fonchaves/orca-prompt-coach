@@ -1,0 +1,477 @@
+:root {
+  --bg: var(--orca-background, #1e1e1e);
+  --fg: var(--orca-foreground, #e4e4e4);
+  --card: var(--orca-card, var(--bg));
+  --muted: var(--orca-muted-foreground, #9a9a9a);
+  --border: var(--orca-border, #3a3a3a);
+  --danger: var(--orca-destructive, #e5484d);
+  /* Orca exposes no warning token, so amber is mixed with the text color to suit both schemes. */
+  --warning: color-mix(in srgb, #d98a00 75%, var(--fg));
+  --radius: var(--orca-radius, 6px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font: 13px/1.5 var(--orca-font-sans, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orca-ring, var(--orca-primary, #6aa3ff));
+  outline-offset: 1px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+/* Tabs */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+  padding: 0 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  padding: 8px 6px 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs button:hover,
+.tabs button[aria-selected='true'] {
+  color: var(--fg);
+}
+
+.tabs button[aria-selected='true'] {
+  border-bottom-color: var(--orca-primary, var(--fg));
+}
+
+.view,
+.stack,
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  gap: 16px;
+  padding: 12px;
+}
+
+.stack {
+  gap: 12px;
+}
+
+.section {
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Controls */
+.button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--orca-secondary, transparent);
+  color: var(--orca-secondary-foreground, var(--fg));
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--orca-accent, var(--border));
+  color: var(--orca-accent-foreground, var(--fg));
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--orca-primary, #6aa3ff);
+  color: var(--orca-primary-foreground, #fff);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--orca-primary, #6aa3ff);
+  color: var(--orca-primary-foreground, #fff);
+  opacity: 0.9;
+}
+
+.button.small {
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+.button.danger {
+  color: var(--danger);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+textarea,
+input:not([type='checkbox'], [type='radio']),
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--orca-input, var(--border));
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+/* The native arrow sits against the border and cannot be moved, so it is drawn here. */
+select {
+  appearance: none;
+  padding-right: 28px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    right 15px center,
+    right 10px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+select option {
+  background: var(--orca-popover, var(--bg));
+  color: var(--orca-popover-foreground, var(--fg));
+}
+
+textarea {
+  min-height: 120px;
+  max-height: 60vh;
+  resize: vertical;
+  field-sizing: content;
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field > span:first-child {
+  font-size: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.check input {
+  margin: 3px 0 0;
+  accent-color: var(--orca-primary, auto);
+}
+
+/* Results */
+.prompt {
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--orca-card-foreground, var(--fg));
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items > li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.items > li:last-child {
+  padding-bottom: 0;
+}
+
+.quote {
+  font-style: italic;
+}
+
+.before {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.after {
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.badge.warning {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.notice.warning {
+  border-color: var(--warning);
+}
+
+.notice.error {
+  border-color: var(--danger);
+}
+
+.notice.warning strong {
+  color: var(--warning);
+}
+
+.notice.error strong {
+  color: var(--danger);
+}
+
+.notice ul:not(.items) {
+  margin: 0;
+  padding-left: 18px;
+}
+
+code {
+  font-family: var(--orca-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* The tooltip is placed against this box, so it stays inside a narrow panel. */
+.with-help {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-mode select {
+  width: auto;
+  padding: 3px 26px 3px 8px;
+  font-size: 12px;
+}
+
+/* This is the panel's last line, so the tooltip opens upwards, and from the left. */
+.hints .help-text {
+  top: auto;
+  bottom: 100%;
+  right: auto;
+  left: 0;
+  width: min(280px, 100%);
+}
+
+.help-button {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  cursor: help;
+}
+
+.help-button:hover,
+.help-button:focus {
+  color: var(--fg);
+}
+
+.help-text {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--orca-popover, var(--card));
+  color: var(--orca-popover-foreground, var(--fg));
+  font-size: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.help:hover .help-text,
+.help:focus-within .help-text {
+  display: flex;
+}
+
+.items > .with-pin {
+  flex-direction: row;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.with-pin > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.pin {
+  flex: none;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.pin:hover,
+.pin[aria-pressed='true'] {
+  color: var(--fg);
+}
+
+.pin[aria-pressed='true'] path {
+  fill: currentColor;
+}
+
+.disclosure {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The same arrow as the dropdowns: down when closed, up when open. */
+.disclosure::after {
+  content: '';
+  flex: none;
+  margin: 7px 5px 0 0;
+  border: 5px solid transparent;
+  border-top-color: var(--muted);
+  border-bottom-width: 0;
+}
+
+.disclosure[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+.disclosure:hover::after {
+  border-top-color: var(--fg);
+}
+
+.disclosure > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.disclosure:hover > span {
+  text-decoration: underline;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset + fieldset {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+summary {
+  cursor: pointer;
+}
+
+details > :not(summary) {
+  margin-top: 6px;
+}
