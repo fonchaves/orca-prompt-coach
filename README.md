@@ -100,32 +100,12 @@ hold provider ids, durations and error codes. The draft, history (last 200) and 
 entries) stay in the panel's local storage. Antigravity is the one CLI with no option to skip saving:
 it keeps each review in its own conversation history.
 
-## Develop
-
-```sh
-npm install                 # TypeScript and Node typings, for type checking only
-npm run verify              # type check, tests, manifest validation
-orca plugin dev load .      # load this folder in Orca and reload it on save
-```
-
-There is no build step and no runtime dependency.
-
-- `src/protocol.ts`: the typed contract between panel and worker, and the default settings
-- `src/worker/`: providers, prompt, reply parsing, token check, settings, project hints
-- `src/panel/`: the sidebar page, its four views and the glossary rules
-- `test/`: runs against fake CLIs and a stubbed `fetch`, so no quota is used
-
-To call the loaded plugin's worker without the panel (this uses the real provider):
-
-```sh
-orca plugin dev request . reviewPrompt --data '{"text":"Refactor @src/auth.ts para evitar race condition"}'
-orca plugin logs local.prompt-coach
-```
-
 ## Join in
 
-[Report a bug or suggest an idea](https://github.com/fonchaves/orca-prompt-coach/issues). If Prompt Coach helps
-you, a star helps others find it.
+[Report a bug or suggest an idea](https://github.com/fonchaves/orca-prompt-coach/issues) ·
+[Contribute](CONTRIBUTING.md) · [Report a security problem](SECURITY.md)
+
+If Prompt Coach helps you, a star helps others find it.
 
 ## License
 
